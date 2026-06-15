@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NOVA LUB MANAGER V3</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- CSS -->
+<link rel="stylesheet" href="style.css">
+
+<!-- Biblioteca PDF Profissional -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+
+<body>
+
+<!-- CABEÇALHO -->
+<header class="topo">
+
+<div class="empresa">
+
+<img src="logo-novalub.png" class="logoNovaLub">
+
+<div>
+<h1>NOVA LUB MANAGER</h1>
+<p>Gestão Inteligente de Visitas Técnicas</p>
+</div>
+
+</div>
+
+
+<div class="usuario">
+
+<i class="fa-solid fa-user-tie"></i>
+
+<input type="text"
+id="vendedor"
+placeholder="Nome do consultor">
+
+</div>
+
+</header>
+
+
+<!-- DASHBOARD -->
+<section class="dashboard">
+
+
+<div class="card">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+<h3>Visitas</h3>
+
+<span id="totalVisitas">0</span>
+
+</div>
+
+
+<div class="card">
+
+<i class="fa-solid fa-building"></i>
+
+<h3>Clientes</h3>
+
+<span id="totalClientes">0</span>
+
+</div>
+
+
+<div class="card">
+
+<i class="fa-solid fa-gears"></i>
+
+<h3>Técnicas</h3>
+
+<span id="totalTecnicas">0</span>
+
+</div>
+
+
+<div class="card">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h3>Conclusão</h3>
+
+<span id="taxaConclusao">0%</span>
+
+</div>
+
+
+</section>
+
+
+<!-- NOVA PROGRAMAÇÃO -->
+
+<section class="painel">
+
+<h2>
+<i class="fa-solid fa-plus"></i>
+Nova Programação
+</h2>
+
+
+<div class="form-grid">
+
+
+<input type="date" id="data">
+
+
+<input type="text"
+id="cliente"
+placeholder="Empresa / Cliente">
+
+
+<input type="text"
+id="cidade"
+placeholder="Cidade da visita">
+
+
+<select id="estado">
+
+<option value="">UF</option>
+
+<option>PE</option>
+<option>BA</option>
+<option>MG</option>
+<option>SP</option>
+<option>GO</option>
+
+</select>
+
+
+<select id="tipo">
+
+<option value="">
+Tipo de atividade
+</option>
+
+<option>
+Visita Técnica
+</option>
+
+<option>
+Visita Comercial
+</option>
+
+<option>
+Inspeção
+</option>
+
+<option>
+Reunião
+</option>
+
+</select>
+
+
+<select id="turno">
+
+<option value="">Turno</option>
+
+<option>Manhã</option>
+
+<option>Tarde</option>
+
+<option>Integral</option>
+
+</select>
+
+
+<select id="prioridade">
+
+<option value="">
+Prioridade
+</option>
+
+<option>Alta</option>
+
+<option>Média</option>
+
+<option>Baixa</option>
+
+</select>
+
+
+<textarea id="observacao"
+placeholder="Objetivos da visita, equipamentos inspecionados, oportunidades e ações necessárias">
+</textarea>
+
+
+</div>
+
+
+<div class="acoes">
+
+
+<button class="btn salvar"
+onclick="salvarVisita()">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Salvar Programação
+
+</button>
+
+
+
+<button class="btn limpar"
+onclick="limparFormulario()">
+
+<i class="fa-solid fa-eraser"></i>
+
+Limpar
+
+</button>
+
+
+</div>
+
+
+</section>
+
+
+<!-- FILTROS -->
+
+<section class="filtros">
+
+
+<input type="text"
+id="pesquisa"
+placeholder="Pesquisar cliente"
+onkeyup="filtrar()">
+
+
+
+<select id="filtroStatus"
+onchange="filtrar()">
+
+
+<option value="">
+Todos os status
+</option>
+
+
+<option>
+Programado
+</option>
+
+
+<option>
+Concluído
+</option>
+
+
+<option>
+Cancelado
+</option>
+
+
+</select>
+
+
+</section>
+
+
+
+<!-- EXPORTAR PDF -->
+
+<div class="barra-acoes">
+
+
+<button class="btn pdf"
+onclick="gerarPDF()">
+
+
+<i class="fa-solid fa-file-pdf"></i>
+
+Exportar Programação PDF
+
+
+</button>
+
+
+</div>
+
+
+<!-- TABELA -->
+
+<section class="tabela">
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+
+<th>Data</th>
+
+<th>Cliente</th>
+
+<th>Cidade / UF</th>
+
+<th>Tipo</th>
+
+<th>Prioridade</th>
+
+<th>Status</th>
+
+<th>Ações</th>
+
+
+</tr>
+
+
+</thead>
+
+
+<tbody id="lista">
+
+
+<!-- Dados gerados pelo JavaScript -->
+
+
+</tbody>
+
+
+</table>
+
+
+</section>
+
+
+
+<!-- RODAPÉ -->
+
+
+<footer>
+
+
+<div>
+
+NOVA LUB MANAGER V3 © 2026
+
+</div>
+
+
+<div>
+
+Sistema corporativo de gestão comercial e engenharia
+
+</div>
+
+
+</footer>
+
+
+
+<!-- JavaScript -->
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
